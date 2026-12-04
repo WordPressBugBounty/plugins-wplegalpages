@@ -1,24 +1,24 @@
-=== Privacy Policy Generator, Terms & Conditions, GDPR, CCPA, Cookie Policy & Disclaimer Templates – WPLP Legal Pages ===
+=== Privacy Policy Generator, Terms and Conditions, Terms of Use, Disclaimer & Cookie Policy for GDPR & CCPA – WPLP Legal Pages ===
 Contributors: wplegalpages
 Donate link:  https://wplegalpages.com/
 License: GPLv2 or later
 License URI: http://www.gnu.org/licenses/gpl-2.0.html
-Tags: privacy policy, terms and conditions, ccpa, GDPR, disclaimer
+Tags: privacy policy, terms and conditions, disclaimer, terms of service, ccpa
 Requires at least: 6.2
 Requires PHP: 7.0
 Tested up to: 7.1.3
 Stable tag: 3.8.3
 
-Privacy policy and terms and conditions generator for WordPress. GDPR and CCPA templates, cookie policy, disclaimer. One click, many sites.
+Privacy policy generator, terms and conditions, terms of use, disclaimer, DMCA and cookie policy pages for GDPR and CCPA. Free templates, one click.
 
 == DESCRIPTION ==
 
 **Privacy policy generator and terms and conditions generator for WordPress. Publish your legal pages in one click.**
 
-WPLP Legal Pages is a legal page generator for GDPR, CCPA, and other privacy laws. Answer a short questionnaire about what your site does. The plugin writes your privacy policy, terms and conditions, cookie policy, disclaimer, and 30+ other legal pages, then publishes them as normal WordPress pages on your domain.
+WPLP Legal Pages is a legal pages generator for GDPR, CCPA, and other privacy laws. Answer a short questionnaire about what your site does. The plugin writes your privacy policy, terms and conditions (terms of use or terms of service), cookie policy, disclaimer, refund policy, and 30+ other legal pages, then publishes them as normal WordPress pages on your domain.
 
 * ✅ **Free:** Privacy Policy, Terms of Use, DMCA Notice, and CCPA Privacy Notice
-* ✅ **One click** from questionnaire to a live page
+* ✅ **One click** from questionnaire to a live privacy policy page
 * ✅ **Priced by site count**, never per document. [See plans](https://wplegalpages.com/pricing/?utm_source=wordpress.org&utm_medium=referral&utm_campaign=wplegalpages&utm_content=intro-pricing)
 * ✅ **One login** for every client site, with the WPLP web app
 
@@ -28,35 +28,44 @@ WPLP Legal Pages is a legal page generator for GDPR, CCPA, and other privacy law
 
 = ⚡ How it works =
 
-1. **Add your business details once.** Business name, address, domain, niche. Every page you generate uses them.
+1. **Add your business details once.** Business name, address, domain, niche. Every legal page you generate uses them.
 2. **Answer the questionnaire.** Tell it what your site collects: contact forms, analytics, newsletter sign-ups, checkout, affiliate links.
 3. **Publish.** The page goes live on your domain. Edit it in Gutenberg, Elementor, or Divi, the same as any other page.
 
-= 📄 Legal pages you can generate =
+= 🆓 Free legal page templates =
+
+#### Privacy policy generator
+
+Create a WordPress privacy policy page that lists what your site collects, why, and who you share it with. The questionnaire covers contact forms, comments, analytics, newsletters, and checkout, so the privacy policy matches your site. Google AdSense and Amazon Associates both ask for a privacy policy.
+
+#### Terms of use (terms of service) generator
+
+Publish terms of use that set the rules for using your site, products, or services. Terms of use, terms of service, and terms and conditions are different names for the same kind of page.
+
+#### DMCA notice
+
+Tell copyright owners how to send you a DMCA takedown request. Useful for blogs, forums, and any site that hosts user content.
+
+#### CCPA privacy notice
+
+Add the California privacy notice that CCPA/CPRA asks for, so California visitors know their rights over their personal information.
+
+= 📄 30+ legal page templates on WPLP paid plans =
 
 **Who writes them?** Every template is written and reviewed by the WPLP in-house legal team and professionals. Templates come in 7 languages: English, German, Spanish, French, Italian, Dutch, and Portuguese.
-
-#### Free, in this plugin
-
-* Privacy Policy
-* Terms of Use
-* DMCA Notice
-* CCPA (California) Privacy Notice
-
-#### 30+ legal page templates on WPLP paid plans
 
 * **Privacy policy templates:** Professional Privacy Policy (GDPR and CCPA), GDPR Privacy Policy, CPRA, Professional CCPA, COPPA
 * **Cookie policy templates:** GDPR Cookie Policy, Cookies Policy, Double Dart Cookies
 * **Terms and conditions templates:** Terms and Conditions (terms of service), Terms with forced agreement, End User License Agreement (EULA), Affiliate Agreement
-* **Ecommerce:** Returns & Refunds Policy, Digital Goods Refund Policy
+* **Ecommerce:** Returns & Refunds Policy (refund policy and return policy for WooCommerce stores), Digital Goods Refund Policy
 * **Disclaimers:** General Disclaimer, Earnings Disclaimer, Medical Disclaimer
 * **Disclosures:** Affiliate Disclosure, Amazon Affiliate Disclosure, FTC Statement, Advertising Disclosure, Testimonials Disclosure, Confidentiality Disclosure
-* **EU:** Impressum, EU Declaration of Conformity, Coordinated Vulnerability Disclosure (CVD) Policy for the Cyber Resilience Act
+* **EU:** Impressum (imprint), EU Declaration of Conformity, Coordinated Vulnerability Disclosure (CVD) Policy for the Cyber Resilience Act
 * **Other:** About Us, Blog Comments Policy, Linking Policy, External Links Policy, Facebook Policy, Newsletter Subscription & Disclaimer, Antispam, Custom Legal Page
 
 = 🏢 Built for agencies and multiple client sites =
 
-Every client site needs a privacy policy and terms page, and each one collects different data. Copying one client's policy onto the next site doesn't hold up.
+Every client site needs a privacy policy and terms and conditions page, and each one collects different data. Copying one client's policy onto the next site doesn't hold up.
 
 **Manage every client site's legal pages from one login.** WPLP Legal Pages connects to the WPLP web app (app.wplegalpages.com). The web app is included on every plan, Free included.
 
@@ -89,7 +98,7 @@ Laws change. A privacy policy written 2 years ago may not match what the law ask
 
 #### Free
 
-* Guided 4-step page wizard with a business profile that fills every page
+* Guided 4-step legal page wizard with a business profile that fills every page
 * Automatic legal page links in the site footer
 * Policy update banner for returning visitors, with the date of the change
 * Affiliate disclosure notice, added with one toggle
@@ -104,7 +113,7 @@ Same features on every plan. [Compare plans and prices](https://wplegalpages.com
 
 * 30+ legal page templates
 * Legal pages in a popup, with an accept button
-* Forced agreement: visitors accept selected terms before they continue, including at WooCommerce checkout
+* Forced agreement: visitors accept your terms and conditions before they continue, including at WooCommerce checkout
 * Age verification popup for 18+ content and age-restricted products, with custom wording and page rules
 * Auto-updates on law change, with your approval before anything goes live
 * Remove WPLP branding and add your own logo
@@ -123,7 +132,7 @@ Same features on every plan. [Compare plans and prices](https://wplegalpages.com
 * **CCPA and CPRA (California):** Standard CCPA (free), Professional CCPA, and CPRA templates
 * **COPPA (US):** COPPA template for sites that collect data from children under 13
 * **EU Cyber Resilience Act:** CVD Policy and EU Declaration of Conformity templates
-* **Germany, Austria, Switzerland:** Impressum template
+* **Germany, Austria, Switzerland:** Impressum (imprint) template
 
 For cookie consent under LGPD (Brazil) and PIPEDA (Canada), use [WPLP Cookie Consent](https://wordpress.org/plugins/gdpr-cookie-consent/). It covers LGPD on the free plan and PIPEDA on paid plans.
 
@@ -131,15 +140,15 @@ For cookie consent under LGPD (Brazil) and PIPEDA (Canada), use [WPLP Cookie Con
 
 = 👥 Who uses WPLP Legal Pages =
 
-* **Agencies and freelancers:** legal pages on every client build, managed from one login
+* **Agencies and freelancers:** a privacy policy and terms of service on every client build, managed from one login
 * **Bloggers and creators:** privacy policy, disclaimer, and the affiliate disclosures ad and affiliate networks ask for
-* **WooCommerce stores:** refund, returns, privacy, and terms pages that payment processors ask for
-* **Business sites:** GDPR and CCPA pages, kept current
-* **SaaS and membership sites:** terms, EULA, and age verification for gated content
+* **WooCommerce stores:** refund policy, return policy, privacy policy, and terms and conditions pages that payment processors ask for
+* **Business sites:** GDPR and CCPA privacy policy pages, kept current
+* **SaaS and membership sites:** terms of service, EULA, and age verification for gated content
 
 = 🍪 Pair it with WPLP Cookie Consent =
 
-A privacy policy describes the cookies on your site. A cookie banner gets consent for them. [WPLP Cookie Consent](https://wordpress.org/plugins/gdpr-cookie-consent/) is the free cookie banner from the same team: cookie scanning, script blocking, consent logs, and Google Consent Mode v2.
+A privacy policy and cookie policy describe the cookies on your site. A cookie banner gets consent for them. [WPLP Cookie Consent](https://wordpress.org/plugins/gdpr-cookie-consent/) is the free cookie banner from the same team: cookie scanning, script blocking, consent logs, and Google Consent Mode v2.
 
 = 🔌 Compatibility =
 
@@ -181,6 +190,10 @@ A privacy policy describes the cookies on your site. A cookie banner gets consen
 
 == Frequently Asked Questions ==
 
+= How do I create a privacy policy page in WordPress? =
+
+Install WPLP Legal Pages, add your business details, and pick the Privacy Policy template. Answer the questionnaire about what your site collects, then click Publish. The privacy policy page goes live on your domain, and you can add it to your footer with one setting.
+
 = Do I need a privacy policy on my WordPress site? =
 
 If your site collects personal data, most privacy laws ask you to publish one. That includes contact forms, comments, analytics, newsletter sign-ups, and checkout. GDPR, CCPA, and many other laws ask you to say what you collect, why, and who you share it with. Google AdSense and Amazon Associates also ask for a privacy policy.
@@ -188,6 +201,10 @@ If your site collects personal data, most privacy laws ask you to publish one. T
 = What is the difference between a privacy policy and terms and conditions? =
 
 A privacy policy explains how your site collects and uses personal data. Terms and conditions (also called terms of service or terms of use) set the rules for using your site, products, or services. Most sites need both.
+
+= Is there a free terms of use or terms of service generator? =
+
+Yes. The Terms of Use template is free in this plugin. Terms of use, terms of service, and terms and conditions are different names for the same page. Paid plans add a full Terms and Conditions template, terms with forced agreement, and a EULA.
 
 = Why use a plugin instead of an online policy generator? =
 
@@ -197,7 +214,7 @@ An online generator gives you text to copy into a page. WPLP Legal Pages writes 
 
 If your site uses cookies beyond the strictly necessary ones, GDPR and the ePrivacy Directive ask you to explain them to EU visitors. A GDPR Cookie Policy template is on paid plans. For the cookie banner itself, use [WPLP Cookie Consent](https://wordpress.org/plugins/gdpr-cookie-consent/).
 
-= Do I need an Impressum? =
+= Do I need an Impressum (imprint)? =
 
 Sites run from Germany, Austria, or Switzerland usually need one. It names who runs the site and how to contact them. The Impressum template is on paid plans.
 
@@ -208,6 +225,14 @@ Privacy Policy, Terms of Use, DMCA Notice, and a CCPA privacy notice.
 = What do WPLP paid plans add? =
 
 30+ more templates, legal page popups, forced agreement, age verification, auto-updates on law change, and branding removal. They also add more sites to the WPLP web app. See the full list in the Description.
+
+= Can I create a refund policy or return policy for my WooCommerce store? =
+
+Yes, on paid plans. The Returns & Refunds Policy and Digital Goods Refund Policy templates cover physical and digital products. Forced agreement can also ask shoppers to accept your terms and conditions at WooCommerce checkout.
+
+= Can I add an age verification popup? =
+
+Yes, on paid plans. The age verification popup asks visitors to confirm their age before they see 18+ content or age-restricted products. You can set the wording and choose which pages show it.
 
 = What is the difference between the paid plans? =
 
@@ -243,15 +268,15 @@ Edit any page in the WordPress editor, then turn on the policy update banner so 
 
 = Does WPLP Legal Pages help with GDPR and CCPA? =
 
-Yes. It has GDPR and CCPA templates and keeps your pages current with update notices and, on paid plans, auto-updates on law change. It doesn't make a site compliant by itself. Pair it with a cookie banner such as WPLP Cookie Consent.
+Yes. It has GDPR and CCPA privacy policy templates and keeps your pages current with update notices and, on paid plans, auto-updates on law change. It doesn't make a site compliant by itself. Pair it with a cookie banner such as WPLP Cookie Consent.
 
 = Do I still need a lawyer? =
 
 Maybe, for a review. WPLP Legal Pages doesn't give legal advice. A lawyer's review of pages you generated costs much less than having a lawyer draft them from scratch.
 
-= Does WPLP Legal Pages support Amazon affiliate or earnings disclaimers? =
+= Does WPLP Legal Pages support affiliate disclosures and disclaimers? =
 
-Yes. Amazon Affiliate Disclosure and Earnings Disclaimer templates are on paid plans. The free plugin has a basic affiliate disclosure notice you add with one toggle.
+Yes. Amazon Affiliate Disclosure, Affiliate Disclosure, and Earnings Disclaimer templates are on paid plans, along with General and Medical Disclaimer templates. The free plugin has a basic affiliate disclosure notice you add with one toggle.
 
 = Will this get my AdSense application approved? =
 
@@ -767,3 +792,4 @@ Enhanced security
 
 = 1.0.0 =
 Base version of the plugin.
+
