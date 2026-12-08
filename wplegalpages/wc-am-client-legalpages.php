@@ -544,9 +544,10 @@ if ( ! class_exists( 'WC_AM_Client_2_7_WPLegalPages' ) ) {
 				'object'       => $this->wc_am_domain,
 			);
 
-			$response = unserialize( $this->send_query( $args ) );
+			$query    = $this->send_query( $args );
+			$response = is_string( $query ) ? unserialize( $query, array( 'allowed_classes' => array( 'stdClass' ) ) ) : false; // phpcs:ignore WordPress.PHP.DiscouragedPHPFunctions.serialize_unserialize
 
-			if ( isset( $response ) && is_object( $response ) && $response !== false ) {
+			if ( $response instanceof stdClass ) {
 				return $response;
 			}
 

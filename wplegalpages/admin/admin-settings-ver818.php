@@ -71,6 +71,10 @@ if ( '1' === $lpterms ) {
 	<div id="WP-Feedback-legal-pages" align="center"></div>
 	<?php
 	if ( ! empty( $_POST ) && isset( $_POST['lp-greset'] ) ) :
+		check_admin_referer( 'lp-general-settings' );
+		if ( ! current_user_can( 'manage_options' ) ) {
+			wp_die( esc_html__( 'You are not allowed to do this.', 'wplegalpages' ) );
+		}
 
 		$lp_general = array(
 			'domain'       		=> '',
@@ -103,6 +107,10 @@ if ( '1' === $lpterms ) {
 			<?php
 		endif;
 	if ( ! empty( $_POST ) && isset( $_POST['lp-gsubmit'] ) ) :
+		check_admin_referer( 'lp-general-settings' );
+		if ( ! current_user_can( 'manage_options' ) ) {
+			wp_die( esc_html__( 'You are not allowed to do this.', 'wplegalpages' ) );
+		}
 
 
 		$lp_general = array(
@@ -155,6 +163,7 @@ if ( '1' === $lpterms ) {
 
 
 	<form name="glegal" method="post" action="" enctype="">
+		<?php wp_nonce_field( 'lp-general-settings' ); ?>
 		<table cellpadding="5" cellspacing="0" border="0">
 			<tr>
 				<td></td><td></td><td><b class="hndle myLabel"><?php esc_html_e( 'Shortcodes(Use as placeholder)', 'wplegalpages' ); ?></b></td>

@@ -87,8 +87,8 @@ if ( ! class_exists( 'WP_Legal_Pages_Public' ) ) {
 					add_action( 'the_content', array( $this, 'wplegalpages_pro_restrict_content' ) );
 					add_action( 'template_redirect', array( $this, 'wplegalpages_pro_verify' ) );
 					if ( $this->wplegalpages_pro_confirmation_required() ) {
-						add_action( 'register_form', 'wplegalpages_pro_register_form' );
-						add_action( 'register_post', 'wplegalpages_pro_register_check', 10, 3 );
+						add_action( 'register_form', array( $this, 'wplegalpages_pro_register_form' ) );
+						add_action( 'register_post', array( $this, 'wplegalpages_pro_register_check' ), 10, 3 );
 					}
 				}
 				// create popup feature.
@@ -345,12 +345,48 @@ if ( ! class_exists( 'WP_Legal_Pages_Public' ) ) {
 						/* translators: 1: minimum age */
 								esc_attr__( 'I am at least %1$s years old', 'wplegalpages' ),
 						$this->wplegalpages_pro_get_minimum_age()
-					)
+					),
+					$this->wplegalpages_pro_get_minimum_age()
 				)
 			);
 
 			$text .= '</label></p><br />';
-			echo esc_attr( $text );
+			echo wp_kses(
+				$text,
+				array(
+					'p'     => array( 'class' => array() ),
+					'label' => array( 'for' => array() ),
+					'input' => array(
+						'type'  => array(),
+						'name'  => array(),
+						'id'    => array(),
+						'value' => array(),
+					),
+					'br'    => array(),
+				)
+			);
+		}
+
+		/**
+		 * Rejects registrations that did not confirm the minimum age.
+		 *
+		 * @param string   $sanitized_user_login User login.
+		 * @param string   $user_email           User email.
+		 * @param WP_Error $errors               Registration errors.
+		 */
+		public function wplegalpages_pro_register_check( $sanitized_user_login, $user_email, $errors ) {
+			if ( empty( $_POST['_lp_confirm_age'] ) ) { // phpcs:ignore WordPress.Security.NonceVerification.Missing -- Core registration form has no nonce.
+				$errors->add(
+					'lp_confirm_age',
+					esc_html(
+						sprintf(
+							/* translators: 1: minimum age */
+							__( 'You must confirm that you are at least %1$s years old.', 'wplegalpages' ),
+							$this->wplegalpages_pro_get_minimum_age()
+						)
+					)
+				);
+			}
 		}
 		/**
 		 * Gets Legal Pages input types.
@@ -377,11 +413,6 @@ if ( ! class_exists( 'WP_Legal_Pages_Public' ) ) {
 					$return = true;
 				}
 			endif;
-			if ( isset( $_REQUEST['wplegalpages'] ) ) {
-				if ( ! wp_verify_nonce( sanitize_text_field( wp_unslash( $_REQUEST['wplegalpages'] ) ), 'wplegalpages' ) ) {
-					$return = false;
-				}
-			}
 
 			if ( 'guests' === get_option( '_lp_always_verify', 'guests' ) && is_user_logged_in() ) {
 				$return = false;
@@ -611,7 +642,8 @@ if ( ! class_exists( 'WP_Legal_Pages_Public' ) ) {
 				),
 				$atts
 			);
-			$tid = absint( $atts['tid'] );
+			$tid            = absint( $atts['tid'] );
+			$content        = '';
 
 			$res = $wpdb->get_row( $wpdb->prepare( "SELECT ID, post_title, post_content, post_password FROM %i WHERE ID = %d AND post_type = %s AND post_status = %s", $wpdb->posts, $tid, 'page', 'publish' ) ); // phpcs:ignore WordPress.DB.DirectDatabaseQuery,WordPress.DB.DirectDatabaseQuery.NoCaching
 
@@ -626,7 +658,11 @@ if ( ! class_exists( 'WP_Legal_Pages_Public' ) ) {
 			$content    = apply_filters( 'wplegalpages_shortcode_content', $content );
 
 			if ( is_single() || is_page() ) {
-				return html_entity_decode( $content );
+				// Only decode entities for content written by a user allowed to post unfiltered HTML.
+				if ( $tid && author_can( $tid, 'unfiltered_html' ) ) {
+					$content = html_entity_decode( $content );
+				}
+				return $content;
 			}
 			return '';
 		}
@@ -818,12 +854,34 @@ if ( ! class_exists( 'WP_Legal_Pages_Public' ) ) {
 			}
 			if ( '1' === $lp_banner_options['show_banner'] || true === $lp_banner_options['show_banner'] || 'true' === $lp_banner_options['show_banner'] ) {
 				foreach ( $_COOKIE as $key => $val ) { // phpcs:ignore WordPressVIPMinimum.Variables.RestrictedVariables.cache_constraints___COOKIE -- Runs only in admin/logged-in context, not page-cached.
-					if ( preg_match( '/wplegalpages-update-notice-\d+/', sanitize_key( $key ) ) ) {
+					if ( $this->wplegalpages_get_banner_cookie_page_id( $key ) ) {
 						$this->lp_banner_contents_display();
 						break;
 					}
 				}
 			}
+		}
+
+		/**
+		 * Returns the page ID for an update notice cookie name, or 0 if the cookie
+		 * does not belong to a published page the plugin has an update notice for.
+		 *
+		 * @param string $cookie_name Cookie name.
+		 * @return int
+		 */
+		private function wplegalpages_get_banner_cookie_page_id( $cookie_name ) {
+			if ( ! preg_match( '/^wplegalpages-update-notice-(\d+)$/', (string) $cookie_name, $matches ) ) {
+				return 0;
+			}
+			$page_id               = absint( $matches[1] );
+			$banner_cookie_options = get_option( 'banner_cookie_options' );
+			if ( ! $page_id || ! is_array( $banner_cookie_options ) || ! isset( $banner_cookie_options[ $page_id ] ) ) {
+				return 0;
+			}
+			if ( 'publish' !== get_post_status( $page_id ) || post_password_required( $page_id ) ) {
+				return 0;
+			}
+			return $page_id;
 		}
 
 		/**
@@ -877,10 +935,9 @@ if ( ! class_exists( 'WP_Legal_Pages_Public' ) ) {
 					$page_ids    = array();
 					$page_titles = '';
 					$page_links  = array();
-					$exp         = '/wplegalpages-update-notice-\d+/';
 					foreach ( $_COOKIE as $key => $val ) { // phpcs:ignore WordPressVIPMinimum.Variables.RestrictedVariables.cache_constraints___COOKIE -- Runs only in admin/logged-in context, not page-cached.
-						if ( preg_match( $exp, $key ) ) {
-							$p_id = substr( $key, 27 );
+						$p_id = $this->wplegalpages_get_banner_cookie_page_id( $key );
+						if ( $p_id ) {
 							array_push( $page_ids, $p_id );
 							$page_titles .= get_the_title( $p_id ) . ', ';
 							array_push( $page_links, get_page_link( $p_id ) );

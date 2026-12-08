@@ -23,7 +23,7 @@ if ( ! defined( 'ABSPATH' ) ) {
 
 	// fetch the popup details
 	$serialized_object = get_option( 'wplegalpalges_create_popup' );
-	$unserialized_object = unserialize( $serialized_object );
+	$unserialized_object = is_string( $serialized_object ) ? unserialize( $serialized_object, array( 'allowed_classes' => array( 'stdClass' ) ) ) : false; // phpcs:ignore WordPress.PHP.DiscouragedPHPFunctions.serialize_unserialize
 
 	wp_enqueue_style( 'bootstrap-min' );
 	wp_enqueue_style( 'style' );
@@ -40,13 +40,6 @@ if ( ! defined( 'ABSPATH' ) ) {
 		<div style="clear:both;"></div>
 		<div class="wplp-wrap wplegalpages-popup-section">
 			<?php
-			if ( isset( $_REQUEST['mode'] ) && 'delete' === $_REQUEST['mode'] && current_user_can( 'manage_options' ) ) {
-				if ( isset( $_REQUEST['nonce'] ) ) {
-					wp_verify_nonce( sanitize_text_field( wp_unslash( $_REQUEST['nonce'] ) ), 'lp-submit-create-popups' );
-				}
-				$lpid = isset( $_REQUEST['lpid'] ) ? sanitize_text_field( wp_unslash( $_REQUEST['lpid'] ) ) : '';
-				$wpdb->delete( $lp_obj->popuptable, array( 'id' => $lpid ), array( '%d' ) ); // phpcs:ignore WordPress.DB.DirectDatabaseQuery
-			}
 			if ( ! empty( $_POST ) && isset( $_POST['lp-submit'] ) ) :
 				check_admin_referer( 'lp-submit-create-popups' );
 				$lpid         		= isset( $_REQUEST['lpid'] ) ? sanitize_text_field( wp_unslash( $_REQUEST['lpid'] ) ) : '';

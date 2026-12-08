@@ -38,7 +38,7 @@ $lp_pro_active = get_option( '_lp_pro_active' );
 				<p><?php esc_html_e( 'Please make sure the website information is correct at the', 'wplegalpages' ); ?> <a href="<?php echo esc_url( admin_url( 'admin.php?page=legal-pages#settings' ) ); ?>"><?php esc_html_e( 'Settings page', 'wplegalpages' ); ?></a> <?php esc_html_e( 'before you create a legal page.', 'wplegalpages' ); ?></p>
 			</div> 
 			<div>
-				<button id="wplegal_pages_settings_warning_disable" class="button-primary">Do not show again</button>
+				<button id="wplegal_pages_settings_warning_disable" class="button-primary" data-nonce="<?php echo esc_attr( wp_create_nonce( 'wplegalpages_disable_settings_warning' ) ); ?>">Do not show again</button>
 			</div>
 		</div>
 		<?php

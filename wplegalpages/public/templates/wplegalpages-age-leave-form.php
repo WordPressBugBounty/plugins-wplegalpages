@@ -19,7 +19,7 @@ $redirect_url = get_option('_lp_redirect_url');
     <div class="verify"> 
         <div class="buttons-set"> 
             <span class="ageleavebutton"> 
-                <input type="submit" name="lp_verify" id="lp_verify_leave" value="<?php echo esc_attr__('Leave', 'wplegalpages')?>" onclick="window.location.href='<?php echo esc_url($redirect_url); ?>'" /> 
+                <input type="submit" name="lp_verify" id="lp_verify_leave" value="<?php echo esc_attr__('Leave', 'wplegalpages')?>" data-redirect-url="<?php echo esc_url( $redirect_url ); ?>" /> 
             </span> 
 			<span class="ageleavebutton"> 
                 <input type="submit" name="lp_verify" id="lp_verify_yes" value="<?php echo esc_attr__('Continue with the website.', 'wplegalpages')?>" /> 
@@ -29,6 +29,17 @@ $redirect_url = get_option('_lp_redirect_url');
 
     <script>
 					jQuery(document).ready(function($) {
+							$('#lp_verify_leave').click(function(e){
+								e.preventDefault();
+								// The URL is escaped with esc_url() server side, so unsafe schemes are already removed.
+								var redirectUrl = $(this).attr('data-redirect-url');
+								if ( redirectUrl ) {
+									window.location.href = redirectUrl;
+								} else {
+									window.location.reload();
+								}
+							});
+
 							$('#lp_verify_yes').click(function(){
 								$.cookie("wplegalpages", 1, { expires : 1, path: '/' });
 							location.reload();

@@ -79,6 +79,7 @@ jQuery( document ).ready(
 				jQuery( '#wplegalpages_settings_warning' ).css('display','none');
 				var request = {
 					action: "wplegalpages_disable_settings_warning",
+					nonce: jQuery( this ).data( 'nonce' ),
 				};
 				jQuery.post( ajaxurl, request ).done();
 			}

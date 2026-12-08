@@ -7,7 +7,7 @@ Tags: privacy policy, terms and conditions, disclaimer, terms of service, ccpa
 Requires at least: 6.2
 Requires PHP: 7.0
 Tested up to: 7.1.3
-Stable tag: 3.8.3
+Stable tag: 3.8.4
 
 Privacy policy generator, terms and conditions, terms of use, disclaimer, DMCA and cookie policy pages for GDPR and CCPA. Free templates, one click.
 
@@ -312,6 +312,22 @@ Yes. Edit any page in the WordPress editor, the same as any other page.
 
 
 == Changelog ==
+
+= 3.8.4 =
+**Security**
+    * Fixed an issue that allowed visitors to skip the age verification popup (CWE-862).
+    * Fixed a cross-site scripting issue in the age verification popup's "Leave" button (CWE-79).
+    * Fixed a cross-site scripting issue where the settings screen could turn encoded text in legal page titles into HTML (CWE-79).
+    * The [wp-legalpage] shortcode now only displays published pages (CWE-200).
+    * The "Legal page updated" banner now only shows published legal pages (CWE-200).
+    * The setup wizard and review notice are now limited to administrators (CWE-862).
+    * Added missing permission and security checks to popup editing, setup wizard steps, usage data sharing, the settings warning, the legacy general settings form and the affiliate disclosure box (CWE-862, CWE-352).
+    * Added a security check to the template update notice "Dismiss" link and removed an unused popup delete handler (CWE-352).
+    * Safer handling of stored popup data and licence server responses (CWE-502).
+
+**Bug Fixes**
+    * Fixed an error on the registration form when age verification was enabled.
+    * The dashboard now correctly shows "Activate" instead of "Install" when WP Cookie Consent is installed but not active.
 
 = 3.8.3 =
 **Security**
@@ -792,4 +808,3 @@ Enhanced security
 
 = 1.0.0 =
 Base version of the plugin.
-

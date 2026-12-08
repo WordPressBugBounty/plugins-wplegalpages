@@ -2127,7 +2127,7 @@ if ( ! class_exists( 'WP_Legal_Pages_Admin' ) ) {
 				update_option( '_lp_age_popup_no', $age_verification_object['age_popup_no'] );
 				update_option( 'lp_eu_button_text', $age_verification_object['age_yes_button'] );
 				update_option( 'lp_eu_button_text_no', $age_verification_object['age_no_button'] );
-				update_option( '_lp_redirect_url', $age_verification_object['redirect_url'] );
+				update_option( '_lp_redirect_url', isset( $age_verification_object['redirect_url'] ) ? esc_url_raw( $age_verification_object['redirect_url'], array( 'http', 'https' ) ) : '' );
 				update_option( '_lp_description', $age_verification_object['age_description'] );
 				update_option( '_lp_invalid_description', $age_verification_object['invalid_age_description'] );
 			}
@@ -2535,6 +2535,9 @@ if ( ! class_exists( 'WP_Legal_Pages_Admin' ) ) {
 	 * @return void
 	 */
 	public function wplp_admin_review_notice() {
+		if ( ! current_user_can( 'manage_options' ) ) {
+			return;
+		}
 		$wplp_review_option_exists = get_option( 'wplp_review_pending' );
 		switch ( $wplp_review_option_exists ) {
 			case '0':
@@ -2589,7 +2592,7 @@ if ( ! class_exists( 'WP_Legal_Pages_Admin' ) ) {
 
 	public function wplp_review_already_done() {
 		$dnd = '';
-		if ( isset( $_POST['wplp_review_nonce'] ) && check_admin_referer( 'wplp_review', 'wplp_review_nonce' ) ) {
+		if ( isset( $_POST['wplp_review_nonce'] ) && check_admin_referer( 'wplp_review', 'wplp_review_nonce' ) && current_user_can( 'manage_options' ) ) {
 			if ( isset( $_GET['already_done'] ) && ! empty( $_GET['already_done'] ) ) {
 				$dnd = sanitize_text_field( wp_unslash( $_GET['already_done'] ) );
 			}
@@ -2881,8 +2884,16 @@ if ( ! class_exists( 'WP_Legal_Pages_Admin' ) ) {
 		 * @since 3.0.0
 		 */
 		public function wplegalpages_pro_save_meta_box( $post_id ) {
-			if ( isset( $_POST['wplegal_custom_metadata'] ) ) {
-				check_admin_referer( 'wplegal_save_custom_metabox', 'wplegal_custom_metadata' );
+			// Only save when the meta box form was submitted, never on autosaves, revisions or other save paths.
+			if ( ! isset( $_POST['wplegal_custom_metadata'] ) ) {
+				return;
+			}
+			if ( ( defined( 'DOING_AUTOSAVE' ) && DOING_AUTOSAVE ) || wp_is_post_revision( $post_id ) ) {
+				return;
+			}
+			check_admin_referer( 'wplegal_save_custom_metabox', 'wplegal_custom_metadata' );
+			if ( ! current_user_can( 'edit_post', $post_id ) ) {
+				return;
 			}
 			$legal_content = isset( $_POST['legal_content'] ) ? wp_kses_post( wp_unslash( $_POST['legal_content'] ) ) : '';
 			$legal_check   = isset( $_POST['legal_check'] ) ? sanitize_text_field( wp_unslash( $_POST['legal_check'] ) ) : '';
@@ -3271,8 +3282,10 @@ if ( ! class_exists( 'WP_Legal_Pages_Admin' ) ) {
 				if ( $lp_pages ) {
 					foreach ( $lp_pages as $lp_page ) {
 
-						if ( html_entity_decode( $lp_page->post_title ) !== $lp_page->post_title ) {
-							$lp_page->post_title = html_entity_decode( $lp_page->post_title );
+						$decoded_title = html_entity_decode( $lp_page->post_title );
+						// Only write back plain-text titles; never turn encoded markup into real HTML.
+						if ( $decoded_title !== $lp_page->post_title && wp_strip_all_tags( $decoded_title ) === $decoded_title ) {
+							$lp_page->post_title = $decoded_title;
 							wp_update_post( $lp_page );
 						}
 						$page_array = array(
@@ -4057,6 +4070,7 @@ if ( ! class_exists( 'WP_Legal_Pages_Admin' ) ) {
 		 * Set option for do not show again settings warning on create legal page submenu.
 		 */
 		public function wplegalpages_disable_settings_warning() {
+			check_ajax_referer( 'wplegalpages_disable_settings_warning', 'nonce' );
 			if ( ! current_user_can( 'manage_options' ) ) {
 				wp_die( -1 );
 			}
@@ -4224,7 +4238,7 @@ if ( ! class_exists( 'WP_Legal_Pages_Admin' ) ) {
 				'Input Date of Birth' === $_POST['lp-display-option'] ? update_option( '_lp_display_option', 'date' ) : update_option( '_lp_display_option', 'button' );
 			}
 			if ( isset( $_POST['lp-redirect-url'] ) ) {
-				update_option( '_lp_redirect_url', sanitize_text_field( wp_unslash( $_POST['lp-redirect-url'] ) ) );
+				update_option( '_lp_redirect_url', esc_url_raw( wp_unslash( $_POST['lp-redirect-url'] ), array( 'http', 'https' ) ) );
 			}
 			if ( isset( $_POST['lp-age-popup-no'] ) ) {
 				update_option( '_lp_age_popup_no', sanitize_text_field( wp_unslash( $_POST['lp-age-popup-no'] ) ) );
@@ -4666,6 +4680,10 @@ if ( ! class_exists( 'WP_Legal_Pages_Admin' ) ) {
 		public function setup_legal_wizard() {
 			// The below phpcs ignore comment is added after referring woocommerce plugin.]
 			if ( empty( $_GET['page'] ) || 'wplegal-wizard' !== $_GET['page'] ) { // phpcs:ignore CSRF ok, input var ok.\
+				return;
+			}
+
+			if ( ! current_user_can( 'manage_options' ) ) {
 				return;
 			}
 
@@ -6147,37 +6165,34 @@ if ( ! class_exists( 'WP_Legal_Pages_Admin' ) ) {
 				'success' => false,
 				'data'    => array(),
 			);
-			if ( isset( $_GET['action'] ) ) {
+			$nonce = isset( $_GET['nonce'] ) ? sanitize_text_field( wp_unslash( $_GET['nonce'] ) ) : '';
+			if ( isset( $_GET['action'] ) && wp_verify_nonce( $nonce, 'admin-ajax-nonce' ) ) {
 				$step  = isset( $_GET['step'] ) ? sanitize_text_field( wp_unslash( $_GET['step'] ) ) : '';
-				error_log("DODODO in get step settings, STEP - " . $step);
 				if ( isset( $_GET['page'] ) ) {
 					$page = sanitize_text_field( wp_unslash( $_GET['page'] ) );
 					update_option( 'wplegal_last_selected_page', $page );
 				} else {
 					$page = get_option( 'wplegal_last_selected_page', 'privacy_policy' );
 				}
-				$nonce = isset( $_GET['nonce'] ) ? sanitize_text_field( wp_unslash( $_GET['nonce'] ) ) : '';
-				if ( wp_verify_nonce( $nonce, 'admin-ajax-nonce' ) ) {
-					$data = array();
-					switch ( $step ) {
-						case 'getting_started':
-							$data = $this->wplegalpages_get_page_templates();
-							break;
-						case 'page_settings':
-							$data = $this->wplegalpages_get_page_settings( $page );
-							break;
-						case 'page_sections':
-							$data = $this->wplegalpages_get_page_sections( $page );
-							break;
-						case 'page_preview':
-							$data = $this->wplegalpages_get_page_preview( $page );
-							break;
-					}
-					if ( isset( $data ) && ! empty( $data ) ) {
-						$result['success'] = true;
-						$result['data']    = $data;
-						$result['page']    = $page;
-					}
+				$data = array();
+				switch ( $step ) {
+					case 'getting_started':
+						$data = $this->wplegalpages_get_page_templates();
+						break;
+					case 'page_settings':
+						$data = $this->wplegalpages_get_page_settings( $page );
+						break;
+					case 'page_sections':
+						$data = $this->wplegalpages_get_page_sections( $page );
+						break;
+					case 'page_preview':
+						$data = $this->wplegalpages_get_page_preview( $page );
+						break;
+				}
+				if ( isset( $data ) && ! empty( $data ) ) {
+					$result['success'] = true;
+					$result['data']    = $data;
+					$result['page']    = $page;
 				}
 			}
 			return wp_send_json( $result );
@@ -7294,7 +7309,9 @@ if ( ! class_exists( 'WP_Legal_Pages_Admin' ) ) {
 					} else {
 						wp_die( esc_html__( 'Missing nonce. Please try again.', 'wplegalpages' ) );
 					}
-					$lpid = isset( $_REQUEST['lpid'] ) ? sanitize_text_field( wp_unslash( $_REQUEST['lpid'] ) ) : 0;
+					$lpid = isset( $_REQUEST['lpid'] ) ? absint( sanitize_text_field( wp_unslash( $_REQUEST['lpid'] ) ) ) : 0;
+
+					
 					$row  = $wpdb->get_row( $wpdb->prepare( 'SELECT * from ' . $lp_obj->popuptable . ' where id=%d', $lpid ) ); // phpcs:ignore WordPress.DB.PreparedSQL.NotPrepared,WordPress.DB.DirectDatabaseQuery,WordPress.DB.DirectDatabaseQuery.NoCaching
 
 					if ( $row ) {
@@ -7491,7 +7508,9 @@ if ( ! class_exists( 'WP_Legal_Pages_Admin' ) ) {
 			return;
 		}
 		// Dismiss Notice via URL
-		if (isset($_GET['wplp_template_dismiss_notice'])) { // phpcs:ignore WordPress.Security.NonceVerification.Recommended
+		if ( isset( $_GET['wplp_template_dismiss_notice'], $_GET['_wplp_nonce'] )
+			&& current_user_can( 'manage_options' )
+			&& wp_verify_nonce( sanitize_text_field( wp_unslash( $_GET['_wplp_nonce'] ) ), 'wplp_template_dismiss_notice' ) ) {
 			update_option('wplp_template_notice_dismissed', true);
 			return;
 		}
@@ -7505,7 +7524,7 @@ if ( ! class_exists( 'WP_Legal_Pages_Admin' ) ) {
 					<?php esc_html_e('We\'ve recently updated our DMCA, Professional Privacy Policy, COPPA, General Disclaimer, Earnings Disclaimer, Terms and Conditions Pro, and Cookies Policy templates. These updates include additional clauses related to AI-generated media usage to help you stay compliant with evolving standards. Kindly update your policies to stay compliant.', 'wplegalpages'); ?>
 				</p>
 			</div>
-				<a href="<?php echo esc_url(add_query_arg('wplp_template_dismiss_notice', '1')); ?>" class="button"><?php esc_html_e('Dismiss','wplegalpages'); ?></a>
+				<a href="<?php echo esc_url( wp_nonce_url( add_query_arg( 'wplp_template_dismiss_notice', '1' ), 'wplp_template_dismiss_notice', '_wplp_nonce' ) ); ?>" class="button"><?php esc_html_e('Dismiss','wplegalpages'); ?></a>
 			</div>
 		</div>
 
@@ -7558,7 +7577,8 @@ if ( ! class_exists( 'WP_Legal_Pages_Admin' ) ) {
 				return;
 			}
 
-			$body = json_decode( wp_remote_retrieve_body( $response ), true );
+			$raw_body = wp_remote_retrieve_body( $response );
+			$body     = json_decode( $raw_body, true );
 
 			return $body;
 		}
@@ -7569,6 +7589,10 @@ if ( ! class_exists( 'WP_Legal_Pages_Admin' ) ) {
 		 * Sends event data to server and returns a JSON success response.
 		 */
 		public function wplegalpages_upgrade_to_pro_popup_clicked() {
+			check_ajax_referer( 'admin-ajax-nonce', 'nonce' );
+			if ( ! current_user_can( 'manage_options' ) ) {
+				wp_send_json_error( null, 403 );
+			}
 
 			$response = $this->wplegalpages_send_shared_usage_data( 'LP Upgrade Popup' );
 			if ( $response ) {
