@@ -7,7 +7,7 @@ Tags: privacy policy, terms and conditions, disclaimer, terms of service, ccpa
 Requires at least: 6.2
 Requires PHP: 7.0
 Tested up to: 7.1.3
-Stable tag: 3.8.4
+Stable tag: 3.8.5
 
 Privacy policy generator, terms and conditions, terms of use, disclaimer, DMCA and cookie policy pages for GDPR and CCPA. Free templates, one click.
 
@@ -312,6 +312,9 @@ Yes. Edit any page in the WordPress editor, the same as any other page.
 
 
 == Changelog ==
+
+= 3.8.5 =
+* **Improvement:** Faster, more efficient site data fetching from the web app.
 
 = 3.8.4 =
 **Security**

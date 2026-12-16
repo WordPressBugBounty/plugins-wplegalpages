@@ -4,7 +4,7 @@
  * Plugin URI: https://club.wpeka.com/
  * Description: WPLegalPages is a simple 1 click legal page management plugin. You can quickly add in legal pages to your WordPress sites.
  * Author: WPLP Legal Pages
- * Version: 3.8.4
+ * Version: 3.8.5
  * Author URI: https://wplegalpages.com
  * License: GPL2
  * Text Domain: wplegalpages
@@ -24,6 +24,9 @@ if ( ! defined( 'WPL_LITE_PLUGIN_URL' ) ) {
 if ( ! defined( 'WPL_LITE_PLUGIN_BASENAME' ) ) {
 	define( 'WPL_LITE_PLUGIN_BASENAME', plugin_basename( __FILE__ ) );
 }
+if ( ! defined( 'WPL_LITE_PLUGIN_VERSION' ) ) {
+	define( 'WPL_LITE_PLUGIN_VERSION', '3.8.2' ); // Keep in sync with the Version header.
+}
 
 if ( ! defined( 'WPLEGAL_API_URL' ) ) {
 	define( 'WPLEGAL_API_URL', 'https://app.wplegalpages.com/wp-json/wplegal/v2/' );
@@ -39,7 +42,7 @@ if ( ! defined( 'WPLEGAL_APP_URL' ) ) {
 }
  
 if ( ! defined( 'APPWPLP_WPLP_SECRET_KEY_FEATURE_VERSION' ) ) {
-	define( 'APPWPLP_WPLP_SECRET_KEY_FEATURE_VERSION', '3.8.4' );
+	define( 'APPWPLP_WPLP_SECRET_KEY_FEATURE_VERSION', '3.8.5' );
 }
 
 /**
@@ -292,6 +295,9 @@ if ( ! function_exists( 'deactivate_wp_legal_pages' ) ) {
 	function deactivate_wp_legal_pages() {
 		require_once plugin_dir_path( __FILE__ ) . 'includes/class-wp-legal-pages-deactivator.php';
 		WP_Legal_Pages_Deactivator::deactivate();
+		if ( function_exists( 'appwplp_clear_dashboard_push_events' ) ) {
+			appwplp_clear_dashboard_push_events( 'wpl' );
+		}
 	}
 }
 if ( ! function_exists( 'delete_wp_legal_pages' ) ) {
@@ -315,6 +321,11 @@ register_uninstall_hook( __FILE__, 'delete_wp_legal_pages' );
  * admin-specific hooks, and public-facing site hooks.
  */
 require plugin_dir_path( __FILE__ ) . 'includes/class-wp-legal-pages.php';
+
+/**
+ * Pushes this site's All Sites data to the app when it changes.
+ */
+require_once plugin_dir_path( __FILE__ ) . 'includes/wplegalpages-dashboard-push.php';
 
 /**
  * Begins execution of the WPLegalPages.
