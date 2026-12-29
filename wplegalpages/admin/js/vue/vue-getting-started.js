@@ -640,7 +640,8 @@ Vue.component("TermsSection", {
         .then((response) => {
           if (response.success) {
             this.$parent.disabled = 1;
-            window.location.href = "admin.php?page=wplp-dashboard";
+            // The onboarding wizard opens by itself there.
+            window.location.href = "admin.php?page=legal-pages";
           }
         });
     },

@@ -4,7 +4,7 @@
  * Plugin URI: https://club.wpeka.com/
  * Description: WPLegalPages is a simple 1 click legal page management plugin. You can quickly add in legal pages to your WordPress sites.
  * Author: WPLP Legal Pages
- * Version: 3.8.5
+ * Version: 3.8.6
  * Author URI: https://wplegalpages.com
  * License: GPL2
  * Text Domain: wplegalpages
@@ -42,7 +42,7 @@ if ( ! defined( 'WPLEGAL_APP_URL' ) ) {
 }
  
 if ( ! defined( 'APPWPLP_WPLP_SECRET_KEY_FEATURE_VERSION' ) ) {
-	define( 'APPWPLP_WPLP_SECRET_KEY_FEATURE_VERSION', '3.8.5' );
+	define( 'APPWPLP_WPLP_SECRET_KEY_FEATURE_VERSION', '3.8.6' );
 }
 
 /**
@@ -267,7 +267,8 @@ add_action( 'admin_init', 'wplp_appwplp_secret_key_version_check' );
 
 
 /**
- * It will redirect to the wizard page after plugin activation.
+ * After activation, the first admin page opens the Legal Pages section, with the onboarding wizard unless
+ * it was completed before.
  *
  * @return void
  */
@@ -276,7 +277,11 @@ function activation_redirect_wplegalpages() {
 		return;
 	}
 	delete_option( 'redirect_after_activation_option_lp' );
-	
+
+	if ( class_exists( 'WP_Legal_Pages_Onboarding_Wizard' ) ) {
+		WP_Legal_Pages_Onboarding_Wizard::reopen();
+	}
+
 	if ( isset( $_GET['page'] ) && 'wplp-dashboard' === sanitize_key( wp_unslash( $_GET['page'] ) ) ) { // phpcs:ignore WordPress.Security.NonceVerification.Recommended
 		return;
 	}

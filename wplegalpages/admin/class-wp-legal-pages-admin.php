@@ -511,6 +511,19 @@ if ( ! class_exists( 'WP_Legal_Pages_Admin' ) ) {
 		$rest_server = rest_get_server();
 		$routes      = $rest_server->get_routes();
 
+		// WP Cookie Consent registers this same route; whichever plugin gets here first owns it.
+		if ( ! array_key_exists( '/wplp-react-gdpr/v1/connection_status', $routes ) ) {
+			register_rest_route(
+				'wplp-react-gdpr/v1',
+				'/connection_status',
+				array(
+					'methods'             => 'POST',
+					'callback'            => array( $this, 'wplp_get_connection_status' ),
+					'permission_callback' => array( $this, 'permission_callback_for_react_app' ),
+				)
+			);
+		}
+
 		if ( ! array_key_exists( $appwplp_payment_status_full_route, $routes ) ) {
 			register_rest_route(
 				$appwplp_namespace,
@@ -544,6 +557,40 @@ if ( ! class_exists( 'WP_Legal_Pages_Admin' ) ) {
 				) 
 		);
 	}
+
+	/**
+	 * REST API callback reporting whether this site is connected to a SaaS account, and to which one.
+	 *
+	 * Reads the locally stored connection only; it does not ask the app to confirm it.
+	 * The API token and site key are deliberately left out of the response.
+	 * Keep the response in step with gdpr_get_connection_status() in WP Cookie Consent,
+	 * since either plugin may serve this route.
+	 *
+	 * @return WP_REST_Response
+	 */
+	public function wplp_get_connection_status() {
+		$settings  = new WP_Legal_Pages_Settings();
+		$connected = (bool) $settings->is_connected();
+		$account   = null;
+
+		if ( $connected ) {
+			$stored  = $settings->get( 'account' );
+			$account = array(
+				'email' => sanitize_email( $stored['email'] ?? '' ),
+				'id'    => (string) ( $stored['id'] ?? '' ),
+				'plan'  => (string) ( $stored['plan'] ?? 'free' ),
+			);
+		}
+
+		return rest_ensure_response(
+			array(
+				'connected' => $connected,
+				'site_url'  => get_site_url(),
+				'account'   => $account,
+			)
+		);
+	}
+
 	function appwplp_verify_connection( WP_REST_Request $request ) {
 		$challenge = $request->get_param( 'challenge' );
 		$secret    = get_option( APPWPLP_SECRET_KEY_OPTION );

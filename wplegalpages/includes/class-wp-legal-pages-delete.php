@@ -77,6 +77,10 @@ if ( ! class_exists( 'WP_Legal_Pages_Delete' ) ) {
 			delete_option( 'lp_general' );
 			delete_option( 'lp_accept_terms' );
 			delete_option( '_lp_templates_updated' );
+			delete_option( 'wplp_onboarding_wizard_lp' );
+			delete_option( 'wplp_lp_wizard_generating' );
+			delete_transient( 'wplp_lp_wizard_spp_schema' );
+			delete_transient( 'wplp_lp_wizard_spp_schema_failed' );
 		}
 
 	}

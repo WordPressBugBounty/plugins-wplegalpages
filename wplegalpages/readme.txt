@@ -6,8 +6,8 @@ License URI: http://www.gnu.org/licenses/gpl-2.0.html
 Tags: privacy policy, terms and conditions, disclaimer, terms of service, ccpa
 Requires at least: 6.2
 Requires PHP: 7.0
-Tested up to: 7.1.3
-Stable tag: 3.8.5
+Tested up to: 7.2
+Stable tag: 3.8.6
 
 Privacy policy generator, terms and conditions, terms of use, disclaimer, DMCA and cookie policy pages for GDPR and CCPA. Free templates, one click.
 
@@ -61,7 +61,7 @@ Add the California privacy notice that CCPA/CPRA asks for, so California visitor
 * **Disclaimers:** General Disclaimer, Earnings Disclaimer, Medical Disclaimer
 * **Disclosures:** Affiliate Disclosure, Amazon Affiliate Disclosure, FTC Statement, Advertising Disclosure, Testimonials Disclosure, Confidentiality Disclosure
 * **EU:** Impressum (imprint), EU Declaration of Conformity, Coordinated Vulnerability Disclosure (CVD) Policy for the Cyber Resilience Act
-* **Other:** About Us, Blog Comments Policy, Linking Policy, External Links Policy, Facebook Policy, Newsletter Subscription & Disclaimer, Antispam, Custom Legal Page
+* **Other:** About Us, Blog Comments Policy, Linking Policy, External Links Policy, Facebook Policy, Newsletter Subscription & Disclaimer, Antispam
 
 = 🏢 Built for agencies and multiple client sites =
 
@@ -71,7 +71,7 @@ Every client site needs a privacy policy and terms and conditions page, and each
 
 * **Multi-site management:** add each client site, apply templates, and see which sites have which pages in one list.
 * **No WordPress Multisite needed:** each client site keeps its own install and its own database.
-* **Your branding on client sites:** remove WPLP branding and add your own logo (paid plans).
+* **No WPLP branding on client sites:** remove the WPLP credit from legal pages (paid plans).
 * **Policy updates across the roster:** when a law changes, WPLP drafts the new text. Nothing publishes until you approve it (paid plans).
 * **One vendor for pages and banner:** manage [WPLP Cookie Consent](https://wordpress.org/plugins/gdpr-cookie-consent/) from the same login.
 
@@ -106,17 +106,17 @@ Laws change. A privacy policy written 2 years ago may not match what the law ask
 * Control whether search engines index your legal pages
 * WPLP block for Gutenberg
 * Shortcode for every legal page
+* Legal pages in a popup, with an accept button
 
 #### Every paid plan (Professional, Business, and Agency)
 
 Same features on every plan. [Compare plans and prices](https://wplegalpages.com/pricing/?utm_source=wordpress.org&utm_medium=referral&utm_campaign=wplegalpages&utm_content=features-pricing).
 
 * 30+ legal page templates
-* Legal pages in a popup, with an accept button
 * Forced agreement: visitors accept your terms and conditions before they continue, including at WooCommerce checkout
 * Age verification popup for 18+ content and age-restricted products, with custom wording and page rules
 * Auto-updates on law change, with your approval before anything goes live
-* Remove WPLP branding and add your own logo
+* Remove WPLP branding
 
 = ⭐ Why WPLP Legal Pages =
 
@@ -212,7 +212,7 @@ An online generator gives you text to copy into a page. WPLP Legal Pages writes 
 
 = Do I need a cookie policy too? =
 
-If your site uses cookies beyond the strictly necessary ones, GDPR and the ePrivacy Directive ask you to explain them to EU visitors. A GDPR Cookie Policy template is on paid plans. For the cookie banner itself, use [WPLP Cookie Consent](https://wordpress.org/plugins/gdpr-cookie-consent/).
+If your site uses cookies beyond the strictly necessary ones, GDPR and the ePrivacy Directive ask you to explain them to EU visitors. On paid plans, WPLP Legal Pages is also a cookie policy generator: pick a cookie policy template, answer the questionnaire, and publish the page. For the cookie banner itself, use [WPLP Cookie Consent](https://wordpress.org/plugins/gdpr-cookie-consent/).
 
 = Do I need an Impressum (imprint)? =
 
@@ -224,7 +224,7 @@ Privacy Policy, Terms of Use, DMCA Notice, and a CCPA privacy notice.
 
 = What do WPLP paid plans add? =
 
-30+ more templates, legal page popups, forced agreement, age verification, auto-updates on law change, and branding removal. They also add more sites to the WPLP web app. See the full list in the Description.
+30+ more templates, forced agreement, age verification, auto-updates on law change, and branding removal. They also add more sites to the WPLP web app. See the full list in the Description.
 
 = Can I create a refund policy or return policy for my WooCommerce store? =
 
@@ -256,7 +256,7 @@ Yes. Install the free plugin on as many sites as you like. The free WPLP web app
 
 = Can I remove WPLP branding on client sites? =
 
-Yes, on paid plans. You can also add your own logo.
+Yes, on paid plans.
 
 = How do I add legal page links to my footer? =
 
@@ -270,13 +270,17 @@ Edit any page in the WordPress editor, then turn on the policy update banner so 
 
 Yes. It has GDPR and CCPA privacy policy templates and keeps your pages current with update notices and, on paid plans, auto-updates on law change. It doesn't make a site compliant by itself. Pair it with a cookie banner such as WPLP Cookie Consent.
 
+= Can I generate a GDPR privacy policy? =
+
+Yes, on paid plans. The GDPR Privacy Policy template includes your company details, such as legal form, registration number, and VAT ID. It also reflects your site's SSL and cookie consent setup. You can preview the policy before you publish it.
+
 = Do I still need a lawyer? =
 
 Maybe, for a review. WPLP Legal Pages doesn't give legal advice. A lawyer's review of pages you generated costs much less than having a lawyer draft them from scratch.
 
-= Does WPLP Legal Pages support affiliate disclosures and disclaimers? =
+= How do I add an affiliate disclosure or a disclaimer? =
 
-Yes. Amazon Affiliate Disclosure, Affiliate Disclosure, and Earnings Disclaimer templates are on paid plans, along with General and Medical Disclaimer templates. The free plugin has a basic affiliate disclosure notice you add with one toggle.
+In the free plugin, turn on the affiliate disclosure notice with one toggle. It adds the disclosure to the end of a page or post. Paid plans add full templates: Affiliate Disclosure, Amazon Affiliate Disclosure, General Disclaimer, Earnings Disclaimer, and Medical Disclaimer.
 
 = Will this get my AdSense application approved? =
 
@@ -312,6 +316,9 @@ Yes. Edit any page in the WordPress editor, the same as any other page.
 
 
 == Changelog ==
+
+* **New Feature:** Introduced a new guided onboarding wizard that opens when you activate the plugin. Connect your site, answer a few questions about your business and generate a Standard Privacy Policy, ready to preview in the editor.
+* **Improvement:** The compliance wizard on the WPLP Compliance Platform is now optional.
 
 = 3.8.5 =
 * **Improvement:** Faster, more efficient site data fetching from the web app.

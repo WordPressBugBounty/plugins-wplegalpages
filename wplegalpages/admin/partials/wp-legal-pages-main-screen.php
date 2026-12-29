@@ -80,6 +80,12 @@ $trialEndDate         = $free_trial_data['trialEndDate'] ?? '';
 <div id="wp-legalpages-main-admin-structure" class="wp-legalpages-main-admin-structure">
 	<div id="wp-legalpages-main-admin-header" class="wp-legalpages-main-admin-header">
 		<div class="wplp-compliance-main-wrapper">
+			<?php
+			if ( $if_terms_are_accepted ) {
+				WP_Legal_Pages_Onboarding_Wizard::render( $is_user_connected );
+			}
+			?>
+
 			<!-- Main top banner  -->
 			<div class="wp-legalpages-admin-fixed-banner">
 					<div class="wp-legalpages-admin-logo-and-label">
@@ -139,6 +145,12 @@ $trialEndDate         = $free_trial_data['trialEndDate'] ?? '';
 					</div>
 			</div>
 							
+			<?php
+			if ( $if_terms_are_accepted ) {
+				WP_Legal_Pages_Onboarding_Wizard::render_card( $is_user_connected );
+			}
+			?>
+
 			<div class="wplp-compliance-main">
 				
 				<!-- tabs -->
