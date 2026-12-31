@@ -128,7 +128,7 @@ if ( ! class_exists( 'WP_Legal_Pages' ) ) {
 
 			global $table_prefix;
 			$this->plugin_name = 'wp-legal-pages';
-			$this->version     = '3.8.6';
+			$this->version     = '3.8.7';
 			$this->tablename   = $table_prefix . 'legal_pages';
 			$this->popuptable  = $table_prefix . 'lp_popups';
 			$this->plugin_url  = plugin_dir_path( __DIR__ );
@@ -259,6 +259,8 @@ if ( ! class_exists( 'WP_Legal_Pages' ) ) {
 			// Onboarding wizard: rendered by the plugin screens, saves its progress over AJAX. Admin only.
 			if ( is_admin() ) {
 				require_once plugin_dir_path( __DIR__ ) . 'admin/class-wp-legal-pages-onboarding-wizard.php';
+				// Before wplp_appwplp_secret_key_version_check() (10), which overwrites the version this reads.
+				$this->loader->add_action( 'admin_init', 'WP_Legal_Pages_Onboarding_Wizard', 'check_existing_site', 1 );
 				$this->loader->add_action( 'wp_ajax_' . WP_Legal_Pages_Onboarding_Wizard::AJAX_ACTION, 'WP_Legal_Pages_Onboarding_Wizard', 'ajax_save' );
 				WP_Legal_Pages_Onboarding_Wizard::$admin = $plugin_admin; // Its section-saving helpers build the policy's meta.
 				$this->loader->add_action( 'wp_ajax_' . WP_Legal_Pages_Onboarding_Wizard::GENERATE_ACTION, 'WP_Legal_Pages_Onboarding_Wizard', 'ajax_generate' );

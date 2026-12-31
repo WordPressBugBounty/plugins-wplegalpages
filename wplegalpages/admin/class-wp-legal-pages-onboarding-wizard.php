@@ -85,13 +85,19 @@ class WP_Legal_Pages_Onboarding_Wizard {
 	private static $schema_body = null;
 
 	/**
+	 * The first release with the wizard, and the day it came out. A site that ran an older one is an existing site.
+	 */
+	const FIRST_VERSION  = '3.8.6';
+	const FIRST_RELEASED = '2026-12-29';
+
+	/**
 	 * The only screen where the wizard opens by itself.
 	 */
 	const AUTO_OPEN_PAGE = 'legal-pages';
 
 	/**
 	 * Every status. 'not_started' and 'in_progress' open the wizard by itself; 'completed' comes with the last step,
-	 * and then neither the wizard nor its setup card is shown any more.
+	 * or from check_existing_site(), and then neither the wizard nor its setup card is shown any more.
 	 */
 	const STATUSES = array( 'not_started', 'in_progress', 'dismissed', 'completed' );
 
@@ -394,7 +400,7 @@ class WP_Legal_Pages_Onboarding_Wizard {
 	/**
 	 * Saved progress, with defaults for a fresh install and anything invalid.
 	 *
-	 * @return array { status, current_step, updated_at }
+	 * @return array { status, current_step, updated_at, and existing once check_existing_site() has run }
 	 */
 	public static function get_state() {
 		$stored = get_option( self::OPTION );
@@ -415,6 +421,66 @@ class WP_Legal_Pages_Onboarding_Wizard {
 		}
 
 		return $state;
+	}
+
+	/**
+	 * Finds out, once per site, whether the plugin was already in use before the wizard existed, and saves it
+	 * as 'existing'. An existing site with a connected account is already set up, so its wizard is marked completed.
+	 *
+	 * Hooked to admin_init before priority 10, where wplp_appwplp_secret_key_version_check() overwrites the
+	 * version this reads. That happens on AJAX requests too, so this can't skip them.
+	 *
+	 * Once only: an existing site can connect its account in the wizard's first step, and must still get the
+	 * next one after the page reloads.
+	 *
+	 * @return void
+	 */
+	public static function check_existing_site() {
+		// The version before the state: a request running at the same time saves its answer before it overwrites
+		// the version, so with a new version read here, the state read next already has the answer.
+		$last_version = get_option( APPWPLP_WPLP_SECRET_KEY_VERSION_OPTION );
+		$state        = self::get_state();
+		if ( 'completed' === $state['status'] || isset( $state['existing'] ) ) {
+			return;
+		}
+
+		$state['existing'] = self::is_existing_site( $last_version );
+		if ( $state['existing'] && self::is_connected() ) {
+			$state['status']     = 'completed';
+			$state['updated_at'] = time();
+		}
+		if ( ! update_option( self::OPTION, $state, false ) ) {
+			// Another request saved the same answer first. WordPress then keeps the old value cached, and this
+			// page would still show the wizard.
+			wp_cache_delete( self::OPTION, 'options' );
+			wp_cache_delete( 'notoptions', 'options' );
+		}
+	}
+
+	/**
+	 * Whether the site ran a version older than the wizard.
+	 *
+	 * @param string|false $last_version The version of the last admin request, so the old one right after an update.
+	 * @return bool
+	 */
+	private static function is_existing_site( $last_version ) {
+		if ( $last_version && version_compare( $last_version, self::FIRST_VERSION, '<' ) ) {
+			return true;
+		}
+		// Not saved before 3.7.2. A new install hasn't had the chance to accept the terms yet.
+		if ( ! $last_version && '1' === get_option( 'lp_accept_terms' ) ) {
+			return true;
+		}
+
+		// Already updated to the first wizard release, which overwrote the older version, or the terms were reset
+		// by a deactivation: a legal page from before the wizard came out can't be a new install's.
+		global $wpdb;
+		return (bool) $wpdb->get_var( // phpcs:ignore WordPress.DB.DirectDatabaseQuery -- runs once per site.
+			$wpdb->prepare(
+				"SELECT p.ID FROM {$wpdb->posts} p INNER JOIN {$wpdb->postmeta} m ON m.post_id = p.ID WHERE m.meta_key = 'is_legal' AND p.post_date < %s LIMIT 1",
+				self::FIRST_RELEASED
+			)
+		);
 	}
 
 	/**

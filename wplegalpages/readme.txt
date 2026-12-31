@@ -7,7 +7,7 @@ Tags: privacy policy, terms and conditions, disclaimer, terms of service, ccpa
 Requires at least: 6.2
 Requires PHP: 7.0
 Tested up to: 7.2
-Stable tag: 3.8.6
+Stable tag: 3.8.7
 
 Privacy policy generator, terms and conditions, terms of use, disclaimer, DMCA and cookie policy pages for GDPR and CCPA. Free templates, one click.
 
@@ -317,6 +317,10 @@ Yes. Edit any page in the WordPress editor, the same as any other page.
 
 == Changelog ==
 
+= 3.8.7 =
+* **Improvement:** The setup wizard no longer opens on existing sites that are already connected to a WPLP account.
+
+= 3.8.6 =
 * **New Feature:** Introduced a new guided onboarding wizard that opens when you activate the plugin. Connect your site, answer a few questions about your business and generate a Standard Privacy Policy, ready to preview in the editor.
 * **Improvement:** The compliance wizard on the WPLP Compliance Platform is now optional.
 

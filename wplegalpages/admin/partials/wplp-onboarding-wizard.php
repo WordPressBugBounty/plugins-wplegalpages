@@ -135,8 +135,8 @@ $wplp_wizard_site_row   = static function ( $connected ) use ( $wplp_wizard_icon
 						</ul>
 
 						<div class="wplp-wizard-actions">
-							<?php // .api-connect-to-account-btn: wp-legalpages-admin-revamp.js runs the existing sign-in. ?>
-							<button type="button" class="wplp-wizard-btn wplp-wizard-btn-primary wplp-wizard-connect api-connect-to-account-btn"><?php esc_html_e( 'Connect your WPLP account', 'wplegalpages' ); ?></button>
+							<?php // .api-connect-to-account-btn: wp-legalpages-admin-revamp.js runs the existing sign-in. .gdpr-signup makes it open the signup page, which links to login; the login page doesn't link to signup. ?>
+							<button type="button" class="wplp-wizard-btn wplp-wizard-btn-primary wplp-wizard-connect api-connect-to-account-btn gdpr-signup"><?php esc_html_e( 'Connect your WPLP account', 'wplegalpages' ); ?></button>
 							<button type="button" class="wplp-wizard-btn wplp-wizard-btn-link wplp-wizard-skip"><?php esc_html_e( 'Skip for now', 'wplegalpages' ); ?></button>
 						</div>
 					</div>
